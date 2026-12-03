@@ -1,0 +1,469 @@
+openapi: 3.0.0
+info:
+  title: flows Mitmproxy2Swagger
+  version: 1.0.0
+servers:
+- url: http://127.0.0.1:5000
+  description: The default server
+paths:
+  /:
+    get:
+      summary: 'GET '
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+          headers:
+            Server:
+              description: Werkzeug/3.1.9 Python/3.14.10
+              schema:
+                type: string
+            Date:
+              description: Thu, 03 Dec 2026 17:01:22 GMT
+              schema:
+                type: string
+            Content-Type:
+              description: application/json
+              schema:
+                type: string
+            Content-Length:
+              description: '39'
+              schema:
+                type: number
+            Connection:
+              description: close
+              schema:
+                type: string
+      parameters:
+      - name: Host
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Accept
+        in: header
+        required: false
+        schema:
+          type: string
+  /tasks:
+    get:
+      summary: GET tasks
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    done:
+                      type: boolean
+                    id:
+                      type: number
+                    title:
+                      type: string
+          headers:
+            Server:
+              description: Werkzeug/3.1.9 Python/3.14.10
+              schema:
+                type: string
+            Date:
+              description: Thu, 03 Dec 2026 17:01:23 GMT
+              schema:
+                type: string
+            Content-Type:
+              description: application/json
+              schema:
+                type: string
+            Content-Length:
+              description: '71'
+              schema:
+                type: number
+            Connection:
+              description: close
+              schema:
+                type: string
+      parameters:
+      - name: Host
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Accept
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: done
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: number
+    post:
+      summary: POST tasks
+      responses:
+        '201':
+          description: CREATED
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  done:
+                    type: boolean
+                  id:
+                    type: number
+                  title:
+                    type: string
+          headers:
+            Server:
+              description: Werkzeug/3.1.9 Python/3.14.10
+              schema:
+                type: string
+            Date:
+              description: Thu, 03 Dec 2026 17:01:23 GMT
+              schema:
+                type: string
+            Content-Type:
+              description: application/json
+              schema:
+                type: string
+            Content-Length:
+              description: '50'
+              schema:
+                type: number
+            Connection:
+              description: close
+              schema:
+                type: string
+      parameters:
+      - name: Host
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Accept
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Content-Length
+        in: header
+        required: false
+        schema:
+          type: number
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                done:
+                  type: boolean
+  /tasks/{id}:
+    get:
+      summary: GET tasks by id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  done:
+                    type: boolean
+                  id:
+                    type: number
+                  title:
+                    type: string
+          headers:
+            Server:
+              description: Werkzeug/3.1.9 Python/3.14.10
+              schema:
+                type: string
+            Date:
+              description: Thu, 03 Dec 2026 17:01:23 GMT
+              schema:
+                type: string
+            Content-Type:
+              description: application/json
+              schema:
+                type: string
+            Content-Length:
+              description: '57'
+              schema:
+                type: number
+            Connection:
+              description: close
+              schema:
+                type: string
+      parameters:
+      - name: Host
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Accept
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    put:
+      summary: PUT tasks by id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  done:
+                    type: boolean
+                  id:
+                    type: number
+                  title:
+                    type: string
+          headers:
+            Server:
+              description: Werkzeug/3.1.9 Python/3.14.10
+              schema:
+                type: string
+            Date:
+              description: Thu, 03 Dec 2026 17:01:23 GMT
+              schema:
+                type: string
+            Content-Type:
+              description: application/json
+              schema:
+                type: string
+            Content-Length:
+              description: '52'
+              schema:
+                type: number
+            Connection:
+              description: close
+              schema:
+                type: string
+      parameters:
+      - name: Host
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Accept
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Content-Length
+        in: header
+        required: false
+        schema:
+          type: number
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                done:
+                  type: boolean
+    delete:
+      summary: DELETE tasks by id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deleted:
+                    type: number
+          headers:
+            Server:
+              description: Werkzeug/3.1.9 Python/3.14.10
+              schema:
+                type: string
+            Date:
+              description: Thu, 03 Dec 2026 17:01:23 GMT
+              schema:
+                type: string
+            Content-Type:
+              description: application/json
+              schema:
+                type: string
+            Content-Length:
+              description: '19'
+              schema:
+                type: number
+            Connection:
+              description: close
+              schema:
+                type: string
+      parameters:
+      - name: Host
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Accept
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /login:
+    post:
+      summary: POST login
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  authenticated:
+                    type: boolean
+                  username:
+                    type: string
+          headers:
+            Server:
+              description: Werkzeug/3.1.9 Python/3.14.10
+              schema:
+                type: string
+            Date:
+              description: Thu, 03 Dec 2026 17:01:23 GMT
+              schema:
+                type: string
+            Content-Type:
+              description: application/json
+              schema:
+                type: string
+            Content-Length:
+              description: '51'
+              schema:
+                type: number
+            Connection:
+              description: close
+              schema:
+                type: string
+      parameters:
+      - name: Host
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Accept
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: X-API-Key
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: Content-Length
+        in: header
+        required: false
+        schema:
+          type: number
+      - name: Content-Type
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+x-path-templates:
+# Remove the ignore: prefix to generate an endpoint with its URL
+# Lines that are closer to the top take precedence, the matching is greedy
+  []
