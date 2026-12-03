@@ -1,0 +1,47 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "services": [
+    {
+      "bom-ref": "task-api",
+      "name": "task-api",
+      "endpoints": [
+        "http://127.0.0.1:5000/",
+        "http://127.0.0.1:5000/login",
+        "http://127.0.0.1:5000/tasks",
+        "http://127.0.0.1:5000/tasks/{task_id}"
+      ],
+      "properties": [
+        {
+          "name": "GET /",
+          "value": "code+traffic"
+        },
+        {
+          "name": "POST /login",
+          "value": "code+traffic"
+        },
+        {
+          "name": "GET /tasks",
+          "value": "code+traffic"
+        },
+        {
+          "name": "POST /tasks",
+          "value": "code+traffic"
+        },
+        {
+          "name": "DELETE /tasks/{task_id}",
+          "value": "code+traffic"
+        },
+        {
+          "name": "GET /tasks/{task_id}",
+          "value": "code+traffic"
+        },
+        {
+          "name": "PUT /tasks/{task_id}",
+          "value": "code+traffic"
+        }
+      ]
+    }
+  ]
+}
